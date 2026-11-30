@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<meta name="robots" content="noindex,nofollow">
+<title>麻雀NINE 卓の料金</title>
+<style>
+:root{--bg:#f7f4ec;--card:#fff;--panel:#efe8d8;--line:#d6ccb4;--ctl:#8a7c5e;--ink:#141311;--sub:#4f4636;--gold:#c9a15c;--goldink:#6e5220;--head:#141311;--headink:#c9a15c;--num:"Noto Serif JP","Yu Mincho","Hiragino Mincho ProN",serif}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font-family:"Noto Sans JP","Yu Gothic UI",sans-serif;display:flex;flex-direction:column;touch-action:manipulation}
+header{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;background:var(--head);color:var(--headink);padding:6px 20px;min-height:52px}
+.tno{font-size:28px;font-weight:700;justify-self:start}
+.shop{font-size:16px}
+.clock{justify-self:end;font-size:24px;color:#f7f4ec;font-variant-numeric:tabular-nums}
+main{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:14px;padding:12px 16px;overflow:auto}
+.box{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px 18px;display:flex;flex-direction:column;min-height:0}
+.side{background:var(--panel)}
+.lab{font-size:16px;color:var(--sub);font-weight:700}
+button{font:inherit;color:var(--ink);background:#fff;border:1px solid var(--ctl);border-radius:6px;cursor:pointer;font-size:20px;min-height:52px}
+button{padding:0 6px 3px}
+button.on{background:var(--gold);border-color:var(--gold);font-weight:700}
+button.on::before{content:"✓ "}
+button:disabled{color:#8d8676;background:#ebe9e4;border-color:var(--line);cursor:default}
+/* 開始前 */
+.name{display:grid;grid-template-columns:1fr;gap:4px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.name input{font:inherit;font-size:22px;min-height:50px;border:1px solid var(--ctl);border-radius:6px;padding:6px 12px;background:#fff;color:var(--ink);width:100%;user-select:text}
+.opts{flex:1;display:flex;flex-direction:column;justify-content:space-evenly;gap:6px}
+.row{display:grid;grid-template-columns:130px 1fr;align-items:center;gap:12px}
+.row .lab small{display:block;font-size:15px;font-weight:400}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.step{display:flex;align-items:center;gap:14px}
+.step button{width:76px;position:relative}
+.step button::before,.step .plus::after{content:"";position:absolute;left:50%;top:50%;width:24px;height:3px;margin:-1.5px 0 0 -12px;background:currentColor}
+.step .plus::after{transform:rotate(90deg)}
+.step b{font-size:34px;min-width:86px;text-align:center;font-family:var(--num)}
+.step b small{font-size:18px;font-family:inherit}
+.price{font-family:var(--num);color:var(--goldink);font-weight:700;line-height:1.15;font-variant-numeric:tabular-nums}
+.pre .main{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;min-height:96px}
+.pre .price{font-size:84px}
+.pre .lab{font-size:20px;text-align:center}
+table{width:100%;border-collapse:collapse;font-size:19px}
+td{padding:3px 0;border-bottom:1px solid var(--line)}
+td:last-child{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.note{font-size:16px;color:var(--sub);line-height:1.5;margin:6px 0 10px}
+.start{flex:none;position:relative;overflow:hidden;min-height:82px;padding:0 6px 6px;background:var(--head);border-color:var(--head);color:#f7f4ec;font-size:24px;font-weight:700;touch-action:none}
+.start small{display:block;font-size:16px;font-weight:400;color:var(--headink)}
+.start i{position:absolute;left:0;bottom:0;height:8px;width:0;background:var(--gold)}
+.start.holding i{width:100%;transition:width 2s linear}
+/* 利用中: 左右を同じ3段(上・金額・下)にして線と見出しの高さをそろえる */
+.run{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:84px 1fr var(--btm,150px)}
+main.many{--btm:184px}
+main.many .run table{font-size:17px}
+main.many .run td{padding:0}
+main.many .run .price{font-size:88px}
+main.many .split .price{font-size:72px}
+.top{display:flex;align-items:flex-end;gap:20px;border-bottom:1px solid var(--line);padding-bottom:6px}
+.top span{display:block;font-size:18px;color:var(--sub);line-height:1.3}
+.top b{font-size:34px;font-family:var(--num);font-variant-numeric:tabular-nums;line-height:1.25}
+.top>div:not(.who){flex:none}
+.top b{white-space:nowrap}
+.top .who{flex:1;min-width:0;text-align:right}
+.top .who strong{display:block;font-size:22px;line-height:42px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.split .top{align-items:center;justify-content:space-between;gap:8px}
+.split .top .lab{font-size:20px;white-space:nowrap}
+.split .top .step{gap:6px}
+.split .top .step button{width:64px}
+.split .top .step b{min-width:62px}
+.mid{display:flex;flex-direction:column;justify-content:center;align-items:center;min-height:0}
+.mid{padding-bottom:10px}
+.mid .lab{font-size:22px}
+.mid .price{height:124px;display:flex;align-items:center}
+main.many .mid .price{height:100px}
+.run .price{font-size:104px}
+.split .price{font-size:76px}
+.btm{border-top:1px solid var(--line);padding-top:6px;display:flex;flex-direction:column;justify-content:flex-end}
+.run .btm .note{margin:4px 0 0}
+.rest{justify-content:center;align-items:center;font-size:30px;font-weight:700;text-align:center}
+.rest small{display:block;font-size:20px;font-weight:400;color:var(--sub);margin-top:4px}
+/* 設定・確認 */
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;align-items:center;justify-content:center;z-index:5}
+.ov.on{display:flex}
+.md{background:var(--bg);border-radius:8px;padding:20px;width:min(520px,94vw)}
+.md .five{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:12px 0}
+/* 接続しているときの知らせ・案内・設定 */
+.banner{display:none;background:#b3392f;color:#fff;text-align:center;font-size:17px;font-weight:700;padding:6px 12px}
+.banner.on{display:block}
+.msg{grid-column:1 / -1;align-items:center;justify-content:center;text-align:center;font-size:30px;font-weight:700;line-height:1.7}
+.msg small{display:block;font-size:19px;font-weight:400;color:var(--sub)}
+.md{max-height:96vh;overflow:auto}
+.md details{margin-top:14px;font-size:15px}
+.md summary{padding:8px 0}
+.md input{font:inherit;font-size:16px;width:100%;min-height:44px;border:1px solid var(--ctl);border-radius:6px;padding:6px 10px;margin-bottom:8px;user-select:text}
+.md details button{width:100%;margin-bottom:8px;font-size:17px;min-height:44px}
+/* サンプル確認用の操作(本番には出さない) */
+.demo{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:6px 16px;background:#dfe3e8;font-size:13px}
+.demo button{font-size:13px;min-height:32px;padding:2px 10px}
+@media (min-width:1200px) and (min-height:700px){ header,main{zoom:1.25} }
+@media (max-width:760px){ main{grid-template-columns:minmax(0,1fr)} .box{min-height:auto} .row{grid-template-columns:1fr;gap:4px} }
+@media (max-height:580px) and (min-width:761px){
+  header{min-height:44px;padding:2px 16px} main{padding:8px 12px;gap:10px} .box{padding:8px 14px}
+  button{min-height:46px} .name input{min-height:44px} .pre .price{font-size:60px} .pre .main{min-height:70px} td{padding:1px 0} .start{min-height:70px} .run{grid-template-rows:70px 1fr 136px} .run .price{font-size:88px} table{font-size:17px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="tno" id="tno"></div>
+  <div class="shop">麻雀NINE</div>
+  <div class="clock" id="clock"></div>
+</header>
+<div class="banner" id="banner"></div>
+<main id="main"></main>
+<div class="demo" id="demo">
+  <b>サンプル確認用(本番には出ません。どこにも通信しません)</b>
+  <button data-demo="30">30分進める</button>
+  <button data-demo="180">3時間進める</button>
+  <button data-demo="special" id="spbtn">特別料金の期間にする</button>
+  <button data-demo="reset">開始前に戻す(会計後を想定)</button>
+</div>
+<div class="ov" id="ov"><div class="md">
+  <div class="lab">このタブレットを置く卓(スタッフ用)</div>
+  <div class="five" id="five"></div>
+  <details><summary>接続の設定(スタッフ用)</summary>
+    <input id="cfgUrl" autocomplete="off" autocapitalize="off" placeholder="窓口のURL(…/exec)">
+    <input id="cfgKey" type="password" autocomplete="off" placeholder="タブレット用の合言葉">
+    <button data-conn="save">保存して接続する</button>
+    <button data-conn="off">接続をやめる(サンプル表示に戻す)</button>
+  </details>
+  <button id="close" style="width:100%">閉じる</button>
+</div></div>
+
+<script>
+// 料金の設定と計算は、会計ツール(table-fee\index.html)と同じ。料金を変えるときは両方直す
+const CFG={rate:{general:1000,student:800},special:{general:1200,student:1000},pack:{general:5000,student:4000},packHours:6,packBaseMembers:4,packExtraPerPerson:500,drink:300,minMinutes:180,unitMinutes:15,holdMs:2000};
+function calc(t,now){
+  const el=Math.max(0,Math.floor((now-t.start)/60000)), u=CFG.unitMinutes, rate=(t.special?CFG.special:CFG.rate)[t.kind];
+  const billed=Math.ceil(Math.max(el,CFG.minMinutes)/u)*u, drink=t.drink?CFG.drink*t.people:0;
+  let main,extra=0,over=0;
+  if(t.plan==='pack'&&!t.special){
+    extra=Math.max(0,t.people-CFG.packBaseMembers)*CFG.packExtraPerPerson;
+    over=Math.round(rate*Math.ceil(Math.max(0,el-CFG.packHours*60)/u)*u/60);
+    main=CFG.pack[t.kind]+extra+over;
+  }else main=Math.round(rate*billed/60);
+  return {el,billed,drink,main,extra,over,total:main+drink};
+}
+// 割り勘: 1人あたりは10円単位で切り捨て、端数=合計−(1人あたり×人数)
+const splitBill=(total,n)=>{ const each=Math.floor(total/n/10)*10; return {each,rest:total-each*n}; };
+
+const q=new URLSearchParams(location.search), $=id=>document.getElementById(id);
+const yen=n=>n.toLocaleString('ja-JP')+'円', pad=n=>String(n).padStart(2,'0');
+const hhmm=ms=>{ const d=new Date(ms); return pad(d.getHours())+':'+pad(d.getMinutes()); };
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let tableNo=3; try{ tableNo=+localStorage.getItem('tabletSample_table')||3; }catch(e){}
+const fresh=()=>({name:'',people:4,kind:'general',plan:'hourly',drink:0});
+let form=fresh(), run=null, splitN=4, offset=0, special=false;
+const now=()=>Date.now()+offset;
+// 接続の設定は、このタブレットの中にだけ保存する(ファイルには書かない)。未設定ならサンプルとして動く
+const CONN_KEY='tabletConn';
+let conn=null; try{ const c=JSON.parse(localStorage.getItem(CONN_KEY)); if(c&&c.url&&c.key) conn=c; }catch(e){}
+let link={ready:false, ok:false, state:'', fails:0};   // 窓口から見た、この卓の状態
+let pending=null;                                       // 開始を送って、結果を待っている間
+let startError='';
+const draft=()=>Object.assign({},form,{start:now(),special,plan:special?'hourly':form.plan});
+
+const dur=m=>Math.floor(m/60)+'時間'+(m%60?m%60+'分':'');
+function lines(t,c){
+  const r=[];
+  if(t.plan==='pack') { r.push(['6時間パック',yen(CFG.pack[t.kind])]); if(c.extra) r.push(['5人目からの追加',yen(c.extra)]); if(c.over) r.push(['6時間を超えた分',yen(c.over)]); }
+  else r.push([(t.special?'特別料金(':'')+(t.kind==='student'?'学生':'一般')+(t.special?')<br>':' ')+yen((t.special?CFG.special:CFG.rate)[t.kind])+'/h×'+dur(c.billed),yen(c.main)]);
+  if(c.drink) r.push(['ドリンクバー 300円×'+t.people+'人',yen(c.drink)]);
+  return '<table>'+r.map(x=>'<tr><td>'+x[0]+'</td><td>'+x[1]+'</td></tr>').join('')+'</table>';
+}
+const seg=(key,list)=>'<div class="seg">'+list.map(([v,label,off])=>'<button data-set="'+key+'" data-v="'+v+'"'+(String(draft()[key])===String(v)?' class="on"':'')+(off?' disabled':'')+'>'+label+'</button>').join('')+'</div>';
+const stepper=(key,val)=>"<div class=\"step\"><button"+(val<=1?' disabled':'')+' data-step="'+key+'" data-d="-1" class="minus" aria-label="1人減らす"></button><b>'+val+'<small>人</small></b><button'+(val>=12?' disabled':'')+' data-step="'+key+'" data-d="1" class="plus" aria-label="1人増やす"></button></div>';
+
+function blockedText(){
+  if(!conn) return '';
+  if(pending) return '開始しています…<small>そのままお待ちください</small>';
+  if(link.state==='run') return '';                    // 利用中の料金は、通信が切れても出し続ける(上に知らせを出す)
+  if(!link.ready) return '接続しています…';
+  if(!link.ok) return 'ただいま接続できません<small>スタッフにお声がけください</small>';
+  if(link.state==='free') return 'この卓はフリーで利用中です';
+  if(link.state!=='vacant') return 'ただいま準備中です<small>スタッフにお声がけください</small>';
+  return '';
+}
+function render(){
+  $('tno').textContent='卓'+tableNo;
+  if($('spbtn')) $('spbtn').textContent=special?'通常の期間に戻す':'特別料金の期間にする';
+  const blocked=blockedText();
+  if(blocked){
+    $('main').className='';
+    $('main').innerHTML='<section class="box msg">'+blocked+'</section>';
+  }else if(!run){
+    const t=draft(), c=calc(t,t.start);
+    $('main').className='';
+    $('main').innerHTML=
+     '<section class="box"><label class="name"><span class="lab">アプリのアカウント名(任意・代表の1名)</span><input id="name" maxlength="30" autocomplete="off" autocapitalize="off" placeholder="空欄でも開始できます" value="'+esc(form.name)+'"></label>'
+    +'<div class="opts">'
+    +'<div class="row"><div class="lab">人数</div>'+stepper('people',form.people)+'</div>'
+    +'<div class="row"><div class="lab">区分</div>'+seg('kind',[['general','一般'],['student','学生']])+'</div>'
+    +'<div class="row"><div class="lab">プラン'+(special?'<small>期間中は<br>パック不可</small>':'')+'</div>'+seg('plan',[['hourly','通常(時間制)'],['pack','6時間パック',special]])+'</div>'
+    +'<div class="row"><div class="lab">ドリンクバー<small>1人300円・全員分</small></div>'+seg('drink',[[0,'なし'],[1,'あり']])+'</div>'
+    +'</div></section>'
+    +'<section class="box side pre"><div class="main"><div class="lab">'+(t.plan==='pack'?'パック料金(1卓)':'最初の料金(1卓・3時間分)')+(t.drink?'<br>ドリンクバー込み':'')+'</div><div class="price">'+yen(c.total)+'</div></div>'+lines(t,c)
+    +'<p class="note">'+(t.plan==='pack'?'6時間を超えた分は<br>15分単位で切り上げて加算します':'最低料金は3時間分です<br>以降は15分単位で切り上げます')+'</p>'
+    +'<button class="start" id="start">開始<small id="hint">'+(startError?esc(startError):'スタッフが2秒間 長押し')+'</small><i></i></button></section>';
+  }else{
+    const c=calc(run,now()), s=splitBill(c.total,splitN);
+    $('main').className=(lines(run,c).split('<tr>').length-1)>2?'many':'';
+    const rule=run.plan==='pack'?(c.over?'超えた分は15分単位で切り上げ':'6時間まではパック料金です'):(c.el<=CFG.minMinutes?'最低料金は3時間分です':'時間は15分単位で切り上げます');
+    $('main').innerHTML=
+     '<section class="box run"><div class="top"><div><span>開始</span><b>'+hhmm(run.start)+'</b></div><div><span>ご利用時間</span><b>'+Math.floor(c.el/60)+'時間'+pad(c.el%60)+'分</b></div>'
+    +(run.name?'<div class="who"><span>お名前</span><strong>'+esc(run.name)+' 様</strong></div>':'')+'</div>'
+    +'<div class="mid"><div class="lab">現在の料金(目安)</div><div class="price">'+yen(c.total)+'</div></div>'
+    +'<div class="btm">'+lines(run,c)+'<p class="note">'+rule+'<br>'+(run.special?'会計はレジで確定します':'クーポンはレジで反映し、会計を確定します')+'</p></div></section>'
+    +'<section class="box side split run"><div class="top"><div class="lab">割り勘の人数</div>'+stepper('split',splitN)+'</div>'
+    +'<div class="mid"><div class="lab">1人あたり</div><div class="price">'+yen(s.each)+'</div></div>'
+    +'<div class="btm rest">端数 '+yen(s.rest)+(s.rest?'<small>どなたかが追加でお支払いください</small>':'<small>端数はありません</small>')+'</div></section>';
+  }
+}
+
+let holdTimer=null;
+function stopHold(){ if(holdTimer&&$('hint')) $('hint').textContent='指を離さず2秒間 押し続けてください'; clearTimeout(holdTimer); holdTimer=null; const b=$('start'); if(b) b.classList.remove('holding'); }
+document.addEventListener('pointerdown',e=>{
+  const b=e.target.closest('#start'); if(!b) return;
+  if(document.activeElement) document.activeElement.blur();
+  b.classList.add('holding');
+  holdTimer=setTimeout(()=>{ holdTimer=null; if(conn) sendStart(); else { run=draft(); splitN=run.people; render(); } },CFG.holdMs);
+});
+['pointerup','pointercancel'].forEach(n=>document.addEventListener(n,stopHold));
+document.addEventListener('pointermove',e=>{ if(holdTimer){ const el=document.elementFromPoint(e.clientX,e.clientY); if(!el||!el.closest('#start')) stopHold(); } });
+document.addEventListener('contextmenu',e=>{ if(e.target.closest('#start,#tno')) e.preventDefault(); });
+document.addEventListener('input',e=>{ if(e.target.id==='name') form.name=e.target.value; });
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button'); if(!b) return;
+  if(b.dataset.set){ form[b.dataset.set]=b.dataset.set==='drink'?+b.dataset.v:b.dataset.v; render(); }
+  else if(b.dataset.step){ const d=+b.dataset.d, clamp=v=>Math.min(12,Math.max(1,v)); if(b.dataset.step==='split') splitN=clamp(splitN+d); else form.people=clamp(form.people+d); render(); }
+  else if(b.dataset.demo){ const a=b.dataset.demo; if(a==='special') special=!special; else if(a==='reset'){ run=null; form=fresh(); offset=0; } else offset+=a*60000; render(); }
+  else if(b.dataset.table){ tableNo=+b.dataset.table; try{ localStorage.setItem('tabletSample_table',tableNo); }catch(x){} $('ov').classList.remove('on'); resetLink(); render(); poll(); }
+  else if(b.dataset.conn){
+    if(b.dataset.conn==='save'){
+      const url=$('cfgUrl').value.trim(), key=$('cfgKey').value.trim();
+      if(!/^https:\/\/script\.google\.com\/.+\/exec$/.test(url)||!key){ b.textContent='URLと合言葉を確認してください'; return; }
+      conn={url,key}; try{ localStorage.setItem(CONN_KEY,JSON.stringify(conn)); }catch(x){}
+    }else{ conn=null; try{ localStorage.removeItem(CONN_KEY); }catch(x){} run=null; form=fresh(); offset=0; special=false; }
+    $('cfgUrl').value=''; $('cfgKey').value=''; $('ov').classList.remove('on');
+    showDemo(); resetLink(); render(); poll();
+  }
+  else if(b.id==='close') $('ov').classList.remove('on');
+});
+// 卓の付け替え: 左上の卓番号を2秒長押し
+let tnoTimer=null;
+$('tno').addEventListener('pointerdown',()=>{ tnoTimer=setTimeout(()=>{ $('five').innerHTML=[2,3,4,5,6].map(n=>'<button data-table="'+n+'"'+(n===tableNo?' class="on"':'')+'>'+n+'</button>').join(''); $('ov').classList.add('on'); },2000); });
+['pointerup','pointerleave','pointercancel'].forEach(n=>$('tno').addEventListener(n,()=>clearTimeout(tnoTimer)));
+
+// ===== 窓口(売上ログのApps Script)との通信 =====
+const NET={idleMs:10000, waitMs:2000, giveUpMs:75000, staleMs:60000, timeoutMs:12000};
+let pollTimer=null, polling=false, gen=0;
+const withTimeout=p=>Promise.race([p,new Promise((_,ng)=>setTimeout(()=>ng(new Error('timeout')),NET.timeoutMs))]);
+function sig(){ return JSON.stringify([blockedText(), run, special, startError]); }
+function banner(){
+  const bad=!!conn&&link.ready&&!link.ok&&!!run;
+  $('banner').textContent=bad?'通信が切れています。表示は目安です。お会計はスタッフにご確認ください':'';
+  $('banner').classList.toggle('on',bad);
+}
+function applyView(j){
+  offset=j.now-Date.now();
+  const alive=!!j.ts&&j.now-j.ts<NET.staleMs;          // 会計ツールが60秒以上何も送っていなければ、つながっていない扱い
+  link.ready=true; link.ok=alive; link.fails=0;
+  if(!alive) return;
+  special=!!j.specialNow;
+  const t=j.table;
+  link.state=t?t.state:'';
+  if(t&&t.state==='run'){
+    if(!run||run.start!==t.start||(run.people!==t.people&&splitN===run.people)) splitN=t.people;
+    run={start:t.start, people:t.people, kind:t.cust==='student'?'student':'general', plan:t.plan==='pack'?'pack':'hourly', special:!!t.special, drink:t.drink?1:0, name:String(t.name||'')};
+    pending=null; startError='';
+  }else{
+    if(run){ form=fresh(); startError=''; }              // 会計・取り消し・卓の移動のあとは、開始前の画面に戻す
+    run=null;
+  }
+  if(pending&&j.res&&!j.res.ok){ pending=null; startError=j.res.msg||'開始できませんでした'; }
+}
+function poll(){
+  clearTimeout(pollTimer);
+  if(!conn) return;
+  if(polling){ pollTimer=setTimeout(poll,500); return; }
+  polling=true;
+  const g=gen, before=sig();
+  withTimeout(fetch(conn.url+'?tablet=1&key='+encodeURIComponent(conn.key)+'&table='+tableNo+(pending?'&cid='+pending.id:''),{cache:'no-store'}).then(r=>r.json()))
+    .then(j=>{ if(g!==gen) return; if(!j||!j.ok) throw new Error((j&&j.error)||'ng'); applyView(j); })
+    .catch(()=>{ if(g!==gen) return; if(++link.fails>=3){ link.ready=true; link.ok=false; } })
+    .finally(()=>{
+      polling=false;
+      if(g===gen){
+        if(pending&&Date.now()-pending.at>NET.giveUpMs){ pending=null; startError='開始できませんでした。スタッフにご確認ください'; }
+        if(sig()!==before) render();                      // 変化がないときは描き直さない(名前の入力が途切れないように)
+        banner();
+      }
+      pollTimer=setTimeout(poll, g!==gen?0:(pending?NET.waitMs:NET.idleMs));
+    });
+}
+function sendStart(){
+  const d=draft(), id='tb-'+tableNo+'-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,8);
+  pending={id, at:Date.now()}; startError=''; render();
+  withTimeout(fetch(conn.url,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},
+      body:JSON.stringify({key:conn.key, tstart:{id, table:tableNo, people:d.people, cust:d.kind, plan:d.plan, drink:d.drink, name:form.name.trim()}})}).then(r=>r.json()))
+    .then(j=>{ if(!j||!j.ok){ pending=null; startError='開始できませんでした。スタッフにご確認ください'; render(); } })
+    .catch(()=>{ /* 届いたか分からないので、そのまま結果を待つ(二重に送らない) */ })
+    .finally(()=>poll());
+}
+// 卓や接続先を変えたら、前の卓の表示を残さない
+function resetLink(){ gen++; link={ready:false, ok:false, state:'', fails:0}; pending=null; startError=''; if(conn){ run=null; form=fresh(); offset=0; special=false; } banner(); }
+
+function tick(){ $('clock').textContent=hhmm(now()); }
+let lastMin=-1;
+setInterval(()=>{ tick(); if(run){ const m=Math.floor((now()-run.start)/60000); if(m!==lastMin){ lastMin=m; render(); } } },1000);
+// 画面確認用: ?demo=0 で確認用の操作を隠す / ?state=run で利用中の見本
+function showDemo(){ if($('demo')) $('demo').style.display=conn?'none':''; }
+if(q.get('demo')==='0') $('demo').remove();
+showDemo();
+if(q.get('state')==='run'){ run={name:'サンプル',people:3,kind:'general',plan:'hourly',drink:1,special:false,start:Date.now()-205*60000}; splitN=3; }
+tick(); render(); poll();
+</script>
+</body>
+</html>
