@@ -3,6 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#141311">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-v2-192.png">
+<link rel="apple-touch-icon" href="icon-v2-512.png">
+<meta name="mobile-web-app-capable" content="yes">
 <meta name="robots" content="noindex,nofollow">
 <title>麻雀NINE 卓の料金</title>
 <style>
@@ -97,7 +102,7 @@ main.many .mid .price{height:100px}
 .md .cfglab{display:block;font-size:16px;margin:10px 0 4px}
 .md .cfgshow{display:flex;align-items:center;gap:8px;font-size:16px;min-height:44px;margin-bottom:4px}
 .md .cfgshow input{width:24px;height:24px;min-height:0;margin:0;padding:0}
-.md .cfgmsg{min-height:1.5em;margin:6px 0 12px;font-size:16px;line-height:1.4;color:var(--sub,#666)}
+.md .cfgmsg{min-height:1.4em;margin:2px 0 8px;font-size:16px;line-height:1.4;color:var(--sub,#666)}
 .md .cfgmsg.ng{color:#b3261e;font-weight:700}
 .md .cfgsub{margin:4px 0 12px}
 .md details button{width:100%;margin-bottom:8px;font-size:17px;min-height:44px}
@@ -161,6 +166,7 @@ main.many .mid .price{height:100px}
 <div class="ov" id="ov"><div class="md">
   <div class="lab">このタブレットを置く卓(スタッフ用)</div>
   <div class="five" id="five"></div>
+  <button id="fs" style="width:100%;margin-bottom:8px;min-height:44px;font-size:17px">全画面にする(アドレス欄を隠す)</button>
   <details id="cfgBox"><summary>接続の設定(スタッフ用)</summary>
     <label class="cfglab" for="cfgKey">タブレット用の合言葉</label>
     <input id="cfgKey" type="password" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="合言葉を入力">
@@ -312,6 +318,7 @@ document.addEventListener('click',e=>{
     $('cfgUrl').value=DEFAULT_URL; $('cfgKey').value=''; $('cfgKey').type='password'; $('cfgShow').checked=false; $('cfgMsg').textContent=''; $('cfgMsg').classList.remove('ng'); $('ov').classList.remove('on');
     showDemo(); resetLink(); render(); poll();
   }
+  else if(b.id==='fs'){ const el=document.documentElement; try{ (el.requestFullscreen||el.webkitRequestFullscreen).call(el); }catch(x){} $('ov').classList.remove('on'); }
   else if(b.id==='close') $('ov').classList.remove('on');
 });
 // 卓の付け替え: 左上の卓番号を2秒長押し
