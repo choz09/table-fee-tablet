@@ -200,7 +200,7 @@ body[data-mode="score"] #main,body[data-mode="annai"] #main,body[data-mode="scor
   <button id="fs" style="width:100%;margin-bottom:8px;min-height:44px;font-size:17px">全画面にする(アドレス欄を隠す)</button>
   <details id="cfgBox"><summary>接続の設定(スタッフ用)</summary>
     <label class="cfglab" for="cfgKey">タブレット用の合言葉</label>
-    <input id="cfgKey" type="password" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="合言葉を入力">
+    <input id="cfgKey" type="text" style="-webkit-text-security:disc" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="合言葉を入力">
     <label class="cfgshow"><input type="checkbox" id="cfgShow"> 合言葉を表示する</label>
     <p id="cfgMsg" class="cfgmsg" role="status"></p>
     <button class="cfgsave" data-conn="save">保存して接続する</button>
@@ -330,7 +330,7 @@ document.addEventListener('pointermove',e=>{ if(holdTimer){ const el=document.el
 document.addEventListener('contextmenu',e=>{ if(e.target.closest('#start,#tno')) e.preventDefault(); });
 document.addEventListener('input',e=>{ if(e.target.id==='name') form.name=e.target.value;
   if(e.target.id==='cfgKey'){ const n=e.target.value.replace(/\s/g,'').length; $('cfgMsg').classList.remove('ng'); $('cfgMsg').textContent=n?('いま '+n+' 文字'):''; } });
-document.addEventListener('change',e=>{ if(e.target.id==='cfgShow') $('cfgKey').type=e.target.checked?'text':'password'; });
+document.addEventListener('change',e=>{ if(e.target.id==='cfgShow') $('cfgKey').style.webkitTextSecurity=e.target.checked?'none':'disc'; });
 $('cfgUrl').value=DEFAULT_URL;
 document.addEventListener('click',e=>{
   const b=e.target.closest('button'); if(!b) return;
@@ -347,7 +347,7 @@ document.addEventListener('click',e=>{
       if(!/^https:\/\/script\.google\.com\/.+\/exec$/.test(url)){ msg('窓口のURLの形が違います。下の「窓口のURL」を空にして、もう一度保存してください'); return; }
       conn={url,key}; try{ localStorage.setItem(CONN_KEY,JSON.stringify(conn)); }catch(x){}
     }else{ if(!confirm('接続をやめて、サンプル表示に戻します。よろしいですか?')) return; conn=null; try{ localStorage.removeItem(CONN_KEY); }catch(x){} run=null; form=fresh(); offset=0; special=false; }
-    $('cfgUrl').value=DEFAULT_URL; $('cfgKey').value=''; $('cfgKey').type='password'; $('cfgShow').checked=false; $('cfgMsg').textContent=''; $('cfgMsg').classList.remove('ng'); $('ov').classList.remove('on');
+    $('cfgUrl').value=DEFAULT_URL; $('cfgKey').value=''; $('cfgKey').style.webkitTextSecurity='disc'; $('cfgShow').checked=false; $('cfgMsg').textContent=''; $('cfgMsg').classList.remove('ng'); $('ov').classList.remove('on');
     showDemo(); resetLink(); render(); poll();
   }
   else if(b.id==='fs'){ const el=document.documentElement; try{ (el.requestFullscreen||el.webkitRequestFullscreen).call(el); }catch(x){} $('ov').classList.remove('on'); }
@@ -447,7 +447,8 @@ function ensureScore(){
   if($('scoreFrame')) return;
   const f=document.createElement('iframe'); f.id='scoreFrame'; f.title='成績計算';
   f.addEventListener('load',()=>{ try{ const d=f.contentWindow.document; ['pointerdown','keydown'].forEach(n=>d.addEventListener(n,touched,true)); frameHooked=true; }catch(e){ frameHooked=false; } });   // 中の操作が見られないときは、自動で料金に戻さない
-  f.src=scoreUrl(); $('paneScore').appendChild(f);
+  { const u=scoreUrl(); f.src=/^https:/.test(u)?u+(u.includes('?')?'&':'?')+'t='+Date.now():u; }   // 開くたびに最新を取る(古い版が残らないように)
+  $('paneScore').appendChild(f);
 }
 // ---- 案内の画像(窓口から取って、このタブレットに保存する)
 const ymd=ms=>{ const d=new Date(ms); return d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate(); };
