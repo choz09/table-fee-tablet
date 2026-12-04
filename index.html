@@ -464,15 +464,27 @@ function imgUrl(it){
     try{ const c=await caches.open('annai-v1'), r=await c.match(k); if(r) blob=await r.blob(); }catch(e){}
     if(!blob){
       if(!conn) throw new Error('noconn');
-      const j=await Promise.race([fetch(conn.url+'?tablet=1&annai=1&key='+encodeURIComponent(conn.key)+'&file='+encodeURIComponent(it.id),{cache:'no-store'}).then(r=>r.json()), new Promise((_,ng)=>setTimeout(()=>ng(new Error('timeout')),40000))]);
-      if(!j||!j.ok||!j.b64) throw new Error('ng');
-      blob=b64Blob(j.b64,j.mime);
+      let lastErr=null;
+      for(let n=0;n<3&&!blob;n++){        // 窓口は初回が遅いので、60秒待って、だめなら最大3回までやり直す
+        try{
+          const j=await Promise.race([fetch(conn.url+'?tablet=1&annai=1&key='+encodeURIComponent(conn.key)+'&file='+encodeURIComponent(it.id),{cache:'no-store'}).then(r=>r.json()), new Promise((_,ng)=>setTimeout(()=>ng(new Error('timeout')),60000))]);
+          if(!j||!j.ok||!j.b64) throw new Error('ng');
+          blob=b64Blob(j.b64,j.mime);
+        }catch(e){ lastErr=e; if(n<2) await new Promise(r=>setTimeout(r,2000*(n+1))); }
+      }
+      if(!blob) throw lastErr||new Error('ng');
       try{ const c=await caches.open('annai-v1'); await c.put(k,new Response(blob,{headers:{'Content-Type':blob.type}})); }catch(e){}
     }
     const u=URL.createObjectURL(blob); A.urls.set(k,u); return u;
   })();
   A.jobs.set(k,job); job.then(()=>A.jobs.delete(k),()=>A.jobs.delete(k));
   return job;
+}
+// 一覧が取れたら、案内の画像を先にまとめてタブレットへ保存しておく(「案内」を開いたときにすぐ出るように)
+A.pre=false; A.preAt=0;
+async function prefetchAnnai(){
+  if(A.pre||!conn||A.demo) return; A.pre=true; A.preAt=Date.now();
+  try{ for(const it of active()){ try{ await imgUrl(it); }catch(e){} } }finally{ A.pre=false; }
 }
 function pruneCache(){ if(!window.caches) return; const keep=new Set(A.items.map(ckey)); caches.open('annai-v1').then(c=>c.keys().then(ks=>ks.forEach(r=>{ if(!keep.has(r.url)) c.delete(r); }))).catch(()=>{}); }
 function demoItems(){
@@ -485,7 +497,7 @@ function annaiRefresh(force){
   if(A.busy||(!force&&A.items.length&&Date.now()-A.at<600000)) return;
   A.busy=true;
   fetch(conn.url+'?tablet=1&annai=1&key='+encodeURIComponent(conn.key),{cache:'no-store'}).then(r=>r.json())
-    .then(j=>{ if(!j||!j.ok||!Array.isArray(j.items)) throw new Error('ng'); A.items=j.items; A.at=Date.now(); try{ localStorage.setItem('annaiList',JSON.stringify(A.items)); }catch(e){} pruneCache(); drawAnnai(); })
+    .then(j=>{ if(!j||!j.ok||!Array.isArray(j.items)) throw new Error('ng'); A.items=j.items; A.at=Date.now(); try{ localStorage.setItem('annaiList',JSON.stringify(A.items)); }catch(e){} pruneCache(); drawAnnai(); prefetchAnnai(); })
     .catch(()=>{ A.at=Date.now()-IDLE.listMs+120000; })      // 取れなかったら2分後にもう一度
     .finally(()=>{ A.busy=false; });
 }
@@ -497,10 +509,11 @@ function drawAnnai(){
   if(A.idx>=items.length) A.idx=0;
   if(!items.length){ v.innerHTML='<div class="anone">ご案内は準備中です</div>'; return; }
   const it=items[A.idx], idx=A.idx, cat=A.cat;
-  v.innerHTML=(A.demo?'<span class="asmp">サンプル表示(本番ではお店の案内が出ます)</span>':'')+'<img alt="'+esc(it.title||it.cat)+'">'
+  v.innerHTML=(A.demo?'<span class="asmp">サンプル表示(本番ではお店の案内が出ます)</span>':'')+'<img alt="'+esc(it.title||it.cat)+'" style="visibility:hidden"><div class="anone aload" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center">読み込み中です…</div>'
     +(items.length>1?'<div class="apg"><button type="button" data-apage="-1" aria-label="前の案内">‹</button><span>'+(idx+1)+' / '+items.length+'</span><button type="button" data-apage="1" aria-label="次の案内">›</button></div>':'');
-  imgUrl(it).then(u=>{ if(A.idx!==idx||A.cat!==cat) return; const im=v.querySelector('img'); if(im) im.src=u; })
-    .catch(()=>{ if(A.idx!==idx||A.cat!==cat) return; const im=v.querySelector('img'); if(im) im.outerHTML='<div class="anone">画像を読み込めませんでした<br>しばらくしてから、もう一度お試しください</div>'; });
+  imgUrl(it).then(u=>{ if(A.idx!==idx||A.cat!==cat||mode!=='annai') return; const im=v.querySelector('img'), ld=v.querySelector('.aload'); if(im){ im.src=u; im.style.visibility='visible'; } if(ld) ld.remove(); })
+    .catch(()=>{ if(A.idx!==idx||A.cat!==cat) return; const ld=v.querySelector('.aload'); if(ld) ld.innerHTML='読み込みに時間がかかっています<br>そのままお待ちください';
+      setTimeout(()=>{ if(A.idx===idx&&A.cat===cat&&mode==='annai'&&v.querySelector('.aload')) drawAnnai(); },8000); });   // 読み込めなかったら、8秒後に自動でもう一度
 }
 // ---- 待機画面: 空き卓で3分操作がないとき、案内を12秒ずつ流す。さわると料金の画面に戻る
 function canIdle(){ return mode==='fee'&&!run&&!pending&&active().length&&!$('ov').classList.contains('on')&&!$('appGuide').classList.contains('on'); }
@@ -529,6 +542,7 @@ setInterval(()=>{
   else if(!idleOn&&idle>IDLE.waitMs&&canIdle()) showIdle();
   if(!!A.demo===!!conn) annaiRefresh(true);                 // 接続の有無が変わったら案内も切り替える
   else if(conn&&Date.now()-A.at>IDLE.listMs) annaiRefresh(false);
+  if(conn&&!A.demo&&!A.pre&&A.items.length&&Date.now()-A.preAt>120000&&active().some(it=>!A.urls.has(ckey(it)))) prefetchAnnai();   // 保存できていない画像があれば、2分おきにやり直す
 },1000);
 document.body.dataset.mode='fee';
 annaiRefresh(false);
